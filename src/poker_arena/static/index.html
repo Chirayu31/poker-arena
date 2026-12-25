@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>poker-arena</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>poker-arena</h1>
+  <span id="who"></span>
+  <button id="logout" hidden>Log out</button>
+</header>
+<p id="notice" role="alert"></p>
+
+<section id="auth" class="panel">
+  <h2>Sign in</h2>
+  <form id="auth-form">
+    <label>Username <input name="username" required pattern="[A-Za-z0-9_\-]{3,32}" autocomplete="username"></label>
+    <label>Password <input name="password" type="password" required minlength="8" autocomplete="current-password"></label>
+    <button name="mode" value="login">Log in</button>
+    <button name="mode" value="register">Register</button>
+  </form>
+</section>
+
+<div id="lobby" hidden>
+  <section class="panel">
+    <h2>Join a room</h2>
+    <form id="join-form">
+      <label>Room code <input name="code" required maxlength="6"></label>
+      <label>Room password <input name="password" required></label>
+      <label>Buy-in <input name="buy_in" type="number" placeholder="max"></label>
+      <button>Join</button>
+    </form>
+  </section>
+  <section class="panel">
+    <h2>Create a room</h2>
+    <form id="create-form">
+      <label>Variant
+        <select name="variant"><option value="nl">No-Limit</option><option value="limit">Limit</option></select>
+      </label>
+      <label>Seats <input name="seats" type="number" min="2" max="9" value="4" required></label>
+      <label>Small blind <input name="sb" type="number" min="1" value="5" required></label>
+      <label>Big blind <input name="bb" type="number" min="2" value="10" required></label>
+      <label>Min buy-in <input name="buy_in_min" type="number" value="200" required></label>
+      <label>Max buy-in <input name="buy_in_max" type="number" value="1000" required></label>
+      <label>Turn clock (ms) <input name="deadline_ms" type="number" min="100" value="30000" required></label>
+      <button>Create</button>
+    </form>
+    <p id="created" hidden></p>
+  </section>
+</div>
+
+<section id="host" class="panel" hidden>
+  Hosting <strong id="host-code"></strong>
+  <button id="start">Start</button>
+  <button id="stop">Stop</button>
+</section>
+
+<main id="table" hidden>
+  <section class="panel">
+    <div class="bar">
+      <span id="room-info"></span>
+      <span class="spacer"></span>
+      <button id="sit">Sit out</button>
+      <button id="leave">Leave</button>
+    </div>
+    <div id="seats"></div>
+    <div id="center">
+      <div id="board" class="cards"></div>
+      <div id="pot"></div>
+      <div id="status"></div>
+    </div>
+    <div id="mine" class="cards"></div>
+    <div id="actions" class="bar"></div>
+  </section>
+  <aside>
+    <section class="panel">
+      <h2>Leaderboard</h2>
+      <table><tbody id="leaderboard"></tbody></table>
+    </section>
+    <section class="panel">
+      <h2>Table log</h2>
+      <ol id="log"></ol>
+    </section>
+    <section class="panel">
+      <h2>My hands</h2>
+      <button id="load-hands">Load</button>
+      <ul id="hands"></ul>
+      <pre id="hand-detail" hidden></pre>
+    </section>
+  </aside>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
