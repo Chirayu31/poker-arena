@@ -170,7 +170,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.post("/rooms", status_code=201)
     async def create_room(config: RoomConfig, request: Request, user=Depends(current_user)):
         arena = arena_of(request)
-        password = secrets.token_urlsafe(9)
+        # Letters and digits only: easy to read out, never mistaken for a command-line flag.
+        password = "".join(secrets.choice(CODE_ALPHABET) for _ in range(12))
         salt = secrets.token_bytes(16)
         pw_hash = await asyncio.to_thread(hash_password, password, salt)
         while True:
